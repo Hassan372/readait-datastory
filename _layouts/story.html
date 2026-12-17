@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ site.title }}</title>
+    <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ '/assets/css/story.css' | relative_url }}">
+  </head>
+  <body>
+    <canvas id="embers"></canvas>
+    <header class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-text">
+        <h1>Sparks and Wildfires on Reddit</h1>
+        <p class="hero-sub">Every spark below is a real attack from r/subredditdrama on r/relationships, at its real date.</p>
+        <canvas id="spark-timeline"></canvas>
+        <p class="hero-count"><span id="spark-count">0</span> attacks. 0 answers.</p>
+        <p class="hero-by">A data story by team reADAit · Applied Data Analysis, EPFL, 2026</p>
+      </div>
+    </header>
+
+    <nav class="topnav">
+      <a class="brand" href="#">Sparks and Wildfires</a>
+      <a href="#intro">Intro</a>
+      <a href="#spark">1. The spark</a>
+      <a href="#enemies">2. The enemy of my enemy</a>
+      <a href="#burnout">3. Do fires burn out?</a>
+      <a href="#arsonists">4. Who lights the fires?</a>
+      <a href="#takeaways">What we learned</a>
+      <a href="#team">Team</a>
+    </nav>
+
+    <main>
+      {{ content }}
+    </main>
+
+    <a class="to-top" href="#" aria-label="back to the top">↑</a>
+
+    <footer>
+      <p>Team reADAit · <a href="https://ada.epfl.ch">Applied Data Analysis</a>, EPFL, 2026</p>
+      <p>Data: <a href="https://snap.stanford.edu/data/soc-RedditHyperlinks.html">Reddit Hyperlink Network</a> and <a href="https://snap.stanford.edu/data/web-RedditEmbeddings.html">Reddit Embeddings</a> (Stanford SNAP)</p>
+    </footer>
+
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+    <script>window.STORY_DATA = "{{ '/assets/data/story.json' | relative_url }}";</script>
+    <script src="{{ '/assets/js/charts.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/embers.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/hero.js' | relative_url }}"></script>
+    <script>window.COMMUNITY_DATA = "{{ '/assets/data/communities.json' | relative_url }}";</script>
+    <script src="{{ '/assets/js/widgets.js' | relative_url }}"></script>
+    <script>
+      // highlight the chapter we are reading in the menu
+      const links = document.querySelectorAll(".topnav a");
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
+          }
+        });
+      }, { rootMargin: "-40% 0px -55% 0px" });
+      document.querySelectorAll("section.chapter").forEach(s => observer.observe(s));
+
+      // the "back to top" button only appears once we are past the title
+      const toTop = document.querySelector(".to-top");
+      window.addEventListener("scroll", () => toTop.classList.toggle("visible", window.scrollY > window.innerHeight));
+    </script>
+  </body>
+</html>

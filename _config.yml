@@ -1,9 +1,4 @@
 theme: jekyll-theme-minimal
-title: ADA Template Website
-description: A template website for ADA
-show_downloads: True
-navigation:
-  - title: Home
-    url: /
-  - title: Example
-    url: example
+title: Sparks and Wildfires on Reddit
+description: Do conflicts between Reddit communities spread like fire? We followed 3 years of links between subreddits to find out.
+show_downloads: False
