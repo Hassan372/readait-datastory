@@ -356,14 +356,23 @@ Most attacks seem to come from inside Reddit, from a small group of communities 
 
 ## What we learned
 
-We started with the idea that conflicts on Reddit spread like fire. In the end, the data shows something different:
+We started with a simple picture: conflicts on Reddit spread like fire. One attack is a spark, the target hits back, others join in, enemies of the same community become allies, and at some point the fire burns out. We tested each part of this picture with three years of links between subreddits. Almost none of it held.
 
-- Attacks rarely spread. An attack almost never gets an attack back (0.28% within a week), and other communities don't clearly pile on.
-- No alliances. Communities that attack the same target were already close and already fought each other. The enemy of my enemy is not my friend.
-- No real fires to burn out. Most bursts of attacks fade within a year, but about as much as if the attacks had been put at random: they look more like random clusters than real conflicts.
-- A few communities send most of the attacks. 6% of the communities write two thirds of the attacks, they stay the same over the years, and outside events like the 2016 election don't change much.
+<div class="recap" markdown="0">
+<table>
+<thead><tr><th></th><th>If it were a wildfire…</th><th>What we found</th></tr></thead>
+<tbody>
+<tr><td><b>1. The spark</b></td><td>an attack would lead to more attacks</td><td>Only 0.28% of attacks get one back within a week, barely more than after a normal link (0.20%).</td></tr>
+<tr><td><b>2. The enemy of my enemy</b></td><td>a common enemy would bring communities together</td><td>The pairs were already close before, grow closer less than similar pairs, and keep attacking each other.</td></tr>
+<tr><td><b>3. Do fires burn out?</b></td><td>conflicts would flare up, then die down</td><td>Most bursts fade (64%), but almost as many would fade if the attacks were random (62%).</td></tr>
+<tr><td><b>4. Who lights the fires?</b></td><td>fires would start everywhere, after big events</td><td>6% of the communities write two thirds of the attacks, year after year. The 2016 election doesn't stand out.</td></tr>
+</tbody>
+</table>
+</div>
 
-So conflict on Reddit looks less like a wildfire and more like a few communities that are hostile to almost everyone, all the time. The hundred sparks of r/subredditdrama on r/relationships were not the start of a fire: r/subredditdrama sends about 50 attacks a week, so they are about two normal weeks of its activity.
+### The bigger picture
+
+Attacks on Reddit don't spread like a fire. They are a background noise made, again and again, by a small group of communities, some of which exist precisely to comment on the rest of Reddit. The hundred sparks of r/subredditdrama on r/relationships from the title sum it up: they were not the start of a fire, just about two normal weeks of r/subredditdrama, and like almost every target, r/relationships never answered.
 
 ### What this means for Reddit
 
@@ -376,7 +385,7 @@ If we were moderators, here is what we would take from this:
 
 ### Limits
 
-The attack label comes from a classifier that reads the text of the post, so communities with a mocking style can look more hostile than they are. A link "from A to B" is a post by some users of A, not the whole community. And replies can happen in comments, without any link, and we can't see those.
+The attack label comes from a classifier, so a mocking style can look like an attack, and we only see links between subreddits, not the replies in comments. All the details, the methods and the checks are in our notebook.
 
 </section>
 
