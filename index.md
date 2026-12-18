@@ -4,7 +4,6 @@ layout: story
 
 <section class="chapter" id="intro" markdown="1">
 
-<svg class="chapter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"/></svg>
 
 <p class="kicker">Introduction</p>
 
@@ -54,7 +53,6 @@ So if our idea is right, we should see four things: attacks that lead to more at
 <section class="chapter" id="spark" markdown="1">
 
 <div class="chapter-number">01</div>
-<svg class="chapter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M19 5l-4 4M9 15l-4 4"/></svg>
 
 <p class="kicker">Chapter 1</p>
 
@@ -117,7 +115,6 @@ In most cases the spark doesn't spread: attacks almost never get an answer, and 
 <section class="chapter" id="enemies" markdown="1">
 
 <div class="chapter-number">02</div>
-<svg class="chapter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l10 10M14 14l2 4 2-2-4-2M20 4L10 14M10 14l-2 4-2-2 4-2M4 4l3 1M20 4l-3 1"/></svg>
 
 <p class="kicker">Chapter 2</p>
 
@@ -193,7 +190,6 @@ We don't find alliances. Communities with a common enemy were already close befo
 <section class="chapter" id="burnout" markdown="1">
 
 <div class="chapter-number">03</div>
-<svg class="chapter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-3 2-4 2-7"/><path d="M6 21h12"/></svg>
 
 <p class="kicker">Chapter 3</p>
 
@@ -222,10 +218,10 @@ Part of this big drop is not surprising: we picked each pair exactly at its most
   <figcaption>What the 915 pairs look like in the last 90 days of the year after their burst. "Cooling": at least three links and at most half of the burst's share of attacks.</figcaption>
 </figure>
 
-Only 23% of the pairs keep more than half of their hostility. 41% cool down while still talking to each other. 21% don't link at all anymore in the last 90 days, and 15% only once or twice.
+Only 23% of the pairs keep more than half of their hostility. 41% cool down while still talking to each other. 21% don't link at all anymore in the last 90 days, and 15% only once or twice. So it looks like most fires burn out.
 
 <div class="story-box" markdown="1">
-<p class="box-label">A fire that went out</p>
+<p class="box-label">A fire that went out?</p>
 
 In February 2014, r/bitcoin and r/dogecoin had their burst: 12 links in 30 days, a quarter of them attacks. A year later they were still talking a lot, 27 links in the last 90 days, but only one of them was an attack. Not every rivalry calms down: r/btc and r/buttcoin kept the same share of attacks (37.5%) a year after their burst.
 </div>
@@ -235,8 +231,21 @@ In February 2014, r/bitcoin and r/dogecoin had their burst: 12 links in 30 days,
   <figcaption>Each point is a pair with at least three links in the last 90 days: share of attacks during the burst against at the end of the year. Points below the dashed line cooled down. Move your mouse over a point to see the two communities.</figcaption>
 </figure>
 
+### Or were they never really fires?
+
+But we were suspicious, for the same reason as above: we caught each pair at its most hostile moment, so it would look calmer later even if nothing changed. To check this, we kept all the links of each pair, with their dates, but shuffled which ones are attacks. Then we looked for the bursts again and measured the cooling the same way. We did this 500 times.
+
+<figure>
+  <div class="chart mini" id="chart-burnout-shuffle"></div>
+  <figcaption>Share of the pairs that cool down: in the real data, and when the attacks are shuffled at random between the links (500 times, the bar shows the middle 95%).</figcaption>
+</figure>
+
+With the attacks put at random, 62% of the pairs "cool down" on average, against 64% in the real data, and 74 of the 500 shuffles cool down at least as much. So almost all of the cooling is what we would see anyway after picking the most hostile moment of a pair.
+
+We also looked for what makes the 211 hostile pairs different from the 377 that cool down: how many links they had during the burst, whether the attacks went both ways, and how many users they share. Nothing separates them clearly.
+
 <div class="takeaway" markdown="1">
-Fires do burn out. After a burst of attacks, most pairs calm down within a year, often while they keep talking to each other.
+Most bursts of attacks fade within a year, but about as much as random clusters of attacks would. A burst looks less like a fire that burns out, and more like a few attacks that happened to come close together.
 </div>
 
 </section>
@@ -245,7 +254,6 @@ Fires do burn out. After a burst of attacks, most pairs calm down within a year,
 <section class="chapter" id="arsonists" markdown="1">
 
 <div class="chapter-number">04</div>
-<svg class="chapter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L17 7"/><path d="M17 7c0-2 1-4 3-4 0 2-1 4-3 4z"/><circle cx="18.5" cy="4.5" r="0.5"/></svg>
 
 <p class="kicker">Chapter 4</p>
 
@@ -343,7 +351,6 @@ Most attacks seem to come from inside Reddit, from a small group of communities 
 
 <section class="chapter" id="takeaways" markdown="1">
 
-<svg class="chapter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4 0-7-3-7-7 0-4 4-6 5-11 2 2 3 4 3 6 1-1 2-2 2-3 2 2 4 5 4 8 0 4-3 7-7 7z"/></svg>
 
 <p class="kicker">Conclusion</p>
 
@@ -353,7 +360,7 @@ We started with the idea that conflicts on Reddit spread like fire. In the end, 
 
 - Attacks rarely spread. An attack almost never gets an attack back (0.28% within a week), and other communities don't clearly pile on.
 - No alliances. Communities that attack the same target were already close and already fought each other. The enemy of my enemy is not my friend.
-- Fires burn out. After a burst of attacks, only 23% of the pairs keep more than half of their hostility a year later. Most calm down, often while still talking to each other.
+- No real fires to burn out. Most bursts of attacks fade within a year, but about as much as if the attacks had been put at random: they look more like random clusters than real conflicts.
 - A few communities send most of the attacks. 6% of the communities write two thirds of the attacks, they stay the same over the years, and outside events like the 2016 election don't change much.
 
 So conflict on Reddit looks less like a wildfire and more like a few communities that are hostile to almost everyone, all the time. The hundred sparks of r/subredditdrama on r/relationships were not the start of a fire: r/subredditdrama sends about 50 attacks a week, so they are about two normal weeks of its activity.
@@ -365,7 +372,7 @@ If we were moderators, here is what we would take from this:
 1. **Don't panic about one attack.** Almost nothing comes back after it (about 3 times out of 1,000), so an isolated negative link is not the start of a fire.
 2. **Watch the few, not the many.** 6% of the communities write two thirds of the attacks, and they stay the same over the years, so they are easy to find (the look-up box above shows how).
 3. **Don't count on a common enemy to calm things down.** Communities that share an enemy were already close, and they keep attacking each other.
-4. **Give it time.** Most conflicts calm down by themselves within a year.
+4. **Don't over-read a burst.** A few attacks close together usually fade by themselves, about as much as a random cluster would.
 
 ### Limits
 

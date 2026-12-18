@@ -233,6 +233,21 @@ fetch(window.STORY_DATA)
           { x: 88, y: 38, text: "half of the burst", showarrow: false, textangle: -20, font: { size: 12, color: MUTED } },
         ],
         xaxis: { title: "attacks during the burst (%)", range: [0, 102] }, yaxis: { title: "attacks in the last 90 days (%)", range: [0, 102] } });
+
+      const sh3 = bo.shuffle;
+      if (sh3) {
+        draw("chart-burnout-shuffle", [
+          { type: "scatter", mode: "markers", name: "attacks shuffled at random", y: ["shuffled", "shuffled"], x: [sh3.low, sh3.high],
+            marker: { size: 1, color: BLUE }, hoverinfo: "skip", showlegend: false },
+          { type: "scatter", mode: "markers", name: "attacks shuffled at random (average)", y: ["shuffled"], x: [sh3.mean],
+            marker: { size: 13, color: BLUE, symbol: "square" },
+            hovertemplate: "shuffled: " + sh3.mean + "% on average (middle 95%: " + sh3.low + "–" + sh3.high + "%)<extra></extra>" },
+          { type: "scatter", mode: "markers", name: "real data", y: ["real data"], x: [sh3.observed],
+            marker: { size: 14, color: FIRE }, hovertemplate: "real data: %{x}% cool down<extra></extra>" },
+        ], { shapes: [{ type: "line", yref: "y", y0: "shuffled", y1: "shuffled", x0: sh3.low, x1: sh3.high, line: { color: BLUE, width: 4 }, layer: "below" }],
+             showlegend: false, margin: { l: 90, r: 20, t: 10, b: 40 },
+             xaxis: { title: "pairs that cool down (%)", range: [50, 75], ticksuffix: "%" } });
+      }
     }
 
     // ---------- chapter 4 ----------
