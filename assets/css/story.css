@@ -463,3 +463,27 @@ footer { z-index: 2; }
 
 .chart-menu { display: block; font-size: 14px; color: var(--muted); margin: 0 0 6px 8px; }
 .chart-menu select { font: inherit; color: var(--text); padding: 5px 10px; border: 1px solid #d8cdbf; border-radius: 6px; background: #fff; margin-left: 6px; }
+
+
+/* ---------- small diagrams ---------- */
+.diagram { width: 100%; height: auto; display: block; font-family: "Inter", sans-serif; }
+.diagram .d-head { font-size: 15px; font-weight: 600; fill: #2b2420; }
+.diagram .d-label { font-size: 14px; font-weight: 500; fill: #2b2420; }
+.diagram .d-small { font-size: 13px; fill: #6f655d; }
+.diagram .d-note { font-size: 13px; font-style: italic; fill: #6f655d; }
+.diagram .d-node { font-size: 14px; font-weight: 600; fill: #2b2420; }
+
+/* on a phone the menu scrolls sideways instead of taking 3 lines */
+@media (max-width: 700px) {
+  .topnav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; white-space: nowrap; }
+  .chapter-number { font-size: 100px; right: 0; }
+  h2 { font-size: 32px; }
+}
+
+/* ---------- "what we kept and what we left out" ---------- */
+.filters { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 20px; margin: 24px 0; font-size: 15px; }
+.filters summary { cursor: pointer; font-weight: 500; color: var(--fire); }
+.filters ul { margin: 10px 0 4px; padding-left: 20px; color: var(--muted); }
+.filters li { margin-bottom: 6px; }
+
+.chart.mini { height: 170px; }

@@ -189,6 +189,52 @@ fetch(window.STORY_DATA)
            xaxis: { title: "the two other edges of the triangle (A–C and B–C)" },
            annotations: tr.type.map((t, i) => ({ x: t, y: 100, text: balance[i], showarrow: false, font: { size: 12, color: MUTED } })) });
 
+
+    // ---------- chapter 3: do fires burn out? ----------
+    if (d.burnout) {
+      const bo = d.burnout;
+      draw("chart-burnout-months", [
+        { type: "scatter", mode: "lines+markers", name: "share of attacks", x: bo.month, y: bo.negative, line: { color: FIRE, width: 2.5 }, marker: { size: 7 },
+          hovertemplate: "month %{x}: %{y:.1f}% of their links are attacks<extra></extra>" },
+        { type: "bar", name: "pairs that still link", x: bo.month, y: bo.active, xaxis: "x", yaxis: "y2", marker: { color: "#c8d5f3" },
+          hovertemplate: "month %{x}: %{y} of the 915 pairs link<extra></extra>" },
+      ], { grid: { rows: 2, columns: 1, roworder: "top to bottom" }, showlegend: false,
+           xaxis: { title: "months after the burst (0 = the burst)", dtick: 1, anchor: "y2" },
+           yaxis: { title: "attacks (%)", domain: [0.45, 1], range: [0, 70] },
+           yaxis2: { title: "pairs that link", domain: [0, 0.35], gridcolor: GRID, tickfont: { color: MUTED }, range: [0, 950] } });
+
+      const order = ["Persistent negativity", "Cooling", "Sparse contact", "No contact"];
+      const names = { "Persistent negativity": "still hostile", "Cooling": "cooling down", "Sparse contact": "rare contact", "No contact": "no contact" };
+      const colors = { "Persistent negativity": FIRE, "Cooling": TEAL, "Sparse contact": "#cfc6bb", "No contact": "#a89a8d" };
+      const total = order.reduce((a, k) => a + bo.outcomes[k], 0);
+      draw("chart-burnout-outcomes", order.map(k => ({
+        type: "bar", orientation: "h", name: names[k], y: [""], x: [100 * bo.outcomes[k] / total],
+        marker: { color: colors[k], line: { color: "#fff", width: 2 } },
+        text: [names[k] + "<br>" + Math.round(100 * bo.outcomes[k] / total) + "%"], textposition: "inside", insidetextanchor: "middle",
+        textfont: { color: k === "Sparse contact" ? INK : "#fff", size: 13 },
+        hovertemplate: names[k] + ": " + bo.outcomes[k] + " pairs (%{x:.0f}%)<extra></extra>",
+      })), { barmode: "stack", showlegend: false, margin: { l: 10, r: 10, t: 10, b: 30 },
+             xaxis: { range: [0, 100], ticksuffix: "%" }, yaxis: { showticklabels: false } });
+
+      const trace = (outcome, name, color) => {
+        const ps = bo.pairs.filter(p => p[5] === outcome);
+        return { type: "scatter", mode: "markers", name: name, x: ps.map(p => p[2] + (Math.random() - 0.5) * 1.5), y: ps.map(p => p[3] + (Math.random() - 0.5) * 1.5),
+          customdata: ps.map(p => ["r/" + p[0] + " and r/" + p[1], p[2], p[3], p[4]]),
+          marker: { color: color, size: 8, opacity: 0.7, line: { color: "#fff", width: 0.5 } },
+          hovertemplate: "<b>%{customdata[0]}</b><br>burst: %{customdata[1]}% attacks<br>last 90 days: %{customdata[2]}% attacks (%{customdata[3]} links)<extra></extra>" };
+      };
+      draw("chart-burnout-pairs", [trace("Cooling", "cooling down", TEAL), trace("Persistent negativity", "still hostile", FIRE)], {
+        shapes: [
+          { type: "line", x0: 0, y0: 0, x1: 100, y1: 100, line: { color: MUTED, dash: "dot", width: 1 }, layer: "below" },
+          { type: "line", x0: 0, y0: 0, x1: 100, y1: 50, line: { color: MUTED, dash: "dash", width: 1 }, layer: "below" },
+        ],
+        annotations: [
+          { x: 88, y: 92, text: "same as the burst", showarrow: false, textangle: -36, font: { size: 12, color: MUTED } },
+          { x: 88, y: 38, text: "half of the burst", showarrow: false, textangle: -20, font: { size: 12, color: MUTED } },
+        ],
+        xaxis: { title: "attacks during the burst (%)", range: [0, 102] }, yaxis: { title: "attacks in the last 90 days (%)", range: [0, 102] } });
+    }
+
     // ---------- chapter 4 ----------
     const ra = d.rates;
     const med = vline(ra.median, INK, "typical community " + ra.median.toFixed(1) + "%");
